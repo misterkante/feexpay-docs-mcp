@@ -4,7 +4,7 @@ title: "Payin status"
 group: api
 lang: en
 source: https://docs.feexpay.me/?section=api-rest-status&version=v2
-updated_at: 2026-10-10T13:38:59.990Z
+updated_at: 2026-12-25T12:09:29.536Z
 ---
 
 # Payin status
@@ -29,6 +29,7 @@ Authorization: Bearer <votre-api-key>
 {
   "reference": "63ecaff1-7572-413d-93bb-8cba92bb8c2c",
   "amount": 10,
+  "currency": "XOF",
   "phoneNumber": "2290167919150",
   "status": "SUCCESSFUL",
   "callback_info": null,
@@ -50,6 +51,7 @@ Authorization: Bearer <votre-api-key>
 {
   "reference": "3d4927ff-c826-43db-a3f5-66dc75a7b07e",
   "amount": 100,
+  "currency": "XOF",
   "phoneNumber": "2290153037832",
   "status": "FAILED",
   "callback_info": null,
@@ -64,6 +66,10 @@ Authorization: Bearer <votre-api-key>
   "operator_id": ""
 }
 ```
+
+Currency
+
+The `currency` field gives the payment currency (e.g. `XOF`, `XAF`, `NGN`). The amount is never converted: check that the currency matches the order currency before delivering.
 
 Note
 

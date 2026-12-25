@@ -4,7 +4,7 @@ title: "WordPress (WooCommerce)"
 group: sdks
 lang: en
 source: https://docs.feexpay.me/?section=wordpress-sdk&version=v2
-updated_at: 2026-10-10T13:38:59.990Z
+updated_at: 2026-12-25T12:09:29.536Z
 ---
 
 # WordPress (WooCommerce)
@@ -25,6 +25,21 @@ updated_at: 2026-10-10T13:38:59.990Z
 ### 3\. Payment modal
 
 ![Payment modal](https://docs.feexpay.me/sdk/sdkjs.png)
+
+### 🇳🇬 Nigeria (NGN)
+
+Nigeria is listed with the other Mobile Money countries. When the customer chooses it, the amount is paid **in naira (NGN), without conversion**, and no phone number is required: the customer chooses a bank payment method.
+
+| Method | Network | Amount | Customer flow |
+| --- | --- | --- | --- |
+| Bank transfer | BANK TRANSFER NG | 100 – 10 000 000 NGN | A temporary bank account is shown (bank, number, name, expiry time). The customer transfers the total amount to it from their bank before it expires (≈ 30 min). The status is checked for 30 min. |
+| Pay with Bank | PAY WITH BANK NG | 200 – 10 000 000 NGN | The customer chooses their bank (e.g. Opay, PalmPay), authorizes the payment on their bank's page, then comes back to the site. The status is checked for 10 min. |
+
+Nigeria appears automatically in the payment form. Since version 1.1.4 of the plugin, stores in naira (NGN) can enable FeexPay, and an order is only validated if the payment is in the order currency.
+
+Fees are computed by the API, as for the other networks. Nigeria must be enabled on your FeexPay account.
+
+The amount is never converted: a 5,000 NGN payment does not pay a 5,000 XOF order. Before delivering, check the transaction status on your server, including the `currency` field returned by the API.
 
  [Previous
 

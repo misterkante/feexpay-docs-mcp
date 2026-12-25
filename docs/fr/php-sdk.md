@@ -4,7 +4,7 @@ title: "PHP"
 group: sdks
 lang: fr
 source: https://docs.feexpay.me/?section=php-sdk&version=v2
-updated_at: 2026-11-17T14:20:58.694Z
+updated_at: 2026-12-25T12:09:29.536Z
 ---
 
 # PHP
@@ -125,7 +125,86 @@ exit();
 
 Par défaut, `return_url` et `cancel_url` valent le `callback_url` et le `error_callback_url` du constructeur. Sur `return_url`, confirmez toujours le paiement côté serveur avec `isPaymentSuccessful($reference, $montant)` avant de livrer. Sans paiement sous 1 heure, la demande expire.
 
-### 6\. Paiement par cartes (VISA / MASTERCARD)
+### 6\. Paiement au Nigeria (NGN)
+
+Deux méthodes, montants en **NGN** : le **virement bancaire** (100 à 10 000 000 NGN) renvoie un compte temporaire à afficher au client ; **Pay with Bank** (200 à 10 000 000 NGN) renvoie la page de la banque du client, vers laquelle le rediriger.
+
+```php
+// 1. Virement bancaire
+// paiementBankTransferNg(amount, firstName = "", lastName = "", email = "",
+//                        description = "", callback_info = "")
+$transfer = $skeleton->paiementBankTransferNg(
+  5000,
+  "Jon",
+  "Doe",
+  "jondoe@gmail.com",
+  "Commande 123"
+);
+
+if ($transfer === null) {
+  echo $skeleton->getLastError()["message"];
+  exit();
+}
+
+// Conservez la référence pour vérifier le paiement
+$reference = $transfer["reference"];
+
+// À afficher au client : il vire ce montant sur ce compte
+$account = $transfer["bank_account"];
+echo $transfer["amount_expected"] . " NGN";
+echo $account["bank_name"];       // ex. Wema Bank
+echo $account["account_number"];
+echo $account["account_name"];
+echo $account["expires_at"];      // ISO 8601 (UTC)
+
+// 2. Pay with Bank
+// Liste des banques pour Pay with Bank : [['code' => ..., 'name' => ...], ...]
+$banks = $skeleton->getPayWithBankNgBanks();
+
+// paiementPayWithBankNg(amount, bankCode, firstName = "", lastName = "", email = "",
+//                       description = "", callback_info = "", redirect_url = "")
+$payWithBank = $skeleton->paiementPayWithBankNg(
+  5000,
+  $banks[0]["code"], // Banque choisie par le client
+  "Jon",
+  "Doe",
+  "jondoe@gmail.com",
+  "Commande 123"
+);
+
+if ($payWithBank === null) {
+  echo $skeleton->getLastError()["message"];
+  exit();
+}
+
+header("Location: " . $payWithBank["payment_url"]);
+exit();
+```
+
+Le paiement reste `PENDING` jusqu'à sa réception. Vérifiez-le côté serveur (webhook ou `isPaymentSuccessful`) avant de livrer.
+
+| Mode | Réseau | Montant | Parcours du client |
+| --- | --- | --- | --- |
+| Virement bancaire | BANK TRANSFER NG | 100 – 10 000 000 NGN | Un compte bancaire temporaire s'affiche (banque, numéro, nom, heure d'expiration). Le client y vire le montant total depuis sa banque avant l'expiration (≈ 30 min). Le statut est vérifié pendant 30 min. |
+| Pay with Bank | PAY WITH BANK NG | 200 – 10 000 000 NGN | Le client choisit sa banque (ex. Opay, PalmPay) et valide le paiement sur la page de sa banque, puis revient sur le site. Le statut est vérifié pendant 10 min. |
+
+Les frais sont calculés par l'API, comme pour les autres réseaux. Le Nigeria doit être activé sur votre compte FeexPay.
+
+Le montant n'est jamais converti : un paiement de 5 000 NGN ne règle pas une commande de 5 000 XOF. Avant de livrer, vérifiez côté serveur le statut de la transaction, y compris le champ `currency` renvoyé par l'API.
+
+### 7\. Vérifier un paiement avant de livrer
+
+`isPaymentSuccessful($reference, $montant, $devise)` vérifie que le paiement est réussi, couvre le montant, est dans la devise de la commande et appartient à votre boutique. Sans devise, seuls les paiements en XOF ou XAF sont acceptés.
+
+```php
+if ($skeleton->isPaymentSuccessful($reference, 5000, "NGN")) {
+  // Réussi, montant couvert, en NGN, sur votre boutique : livrer la commande
+} else {
+  echo $skeleton->getLastError()["message"];
+}
+```
+
+### 8\. Paiement par cartes (VISA / MASTERCARD)
 
 ```php
 // paiementCard(amount, currency, firstName, lastName, email, phoneNumber, city, zip, country)
@@ -155,7 +234,7 @@ exit();
 
 Attention : respectez l'ordre exact des paramètres. Pour `paiementCard`, tous les arguments sont obligatoires et `country` est un code ISO à 2 lettres (`BJ`, `CI`, `SN`…). La méthode renvoie `["url", "payment_url", "reference"]`, ou `null` en cas d'échec (raison via `getLastError()`).
 
-### 7\. Bouton de paiement côté interface (ex: Laravel)
+### 9\. Bouton de paiement côté interface (ex: Laravel)
 
 Ajoutez un bouton et initialisez le SDK pour afficher la modale de paiement.
 

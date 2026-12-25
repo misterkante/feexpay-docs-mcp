@@ -4,7 +4,7 @@ title: "JavaScript"
 group: sdks
 lang: en
 source: https://docs.feexpay.me/?section=javascript-sdk&version=v2
-updated_at: 2026-11-17T14:20:58.694Z
+updated_at: 2026-12-25T12:09:29.536Z
 ---
 
 # JavaScript
@@ -124,7 +124,23 @@ FeexPayButton.init("render", {
     | Senegal | ORANGE, WAVE, FREE |
     | Burkina Faso | ORANGE, MOOV, WAVE |
     | Congo-Brazzaville | MTN |
+    | Nigeria | BANK TRANSFER, PAY WITH BANK |
     
+
+### 🇳🇬 Nigeria (NGN)
+
+Nigeria is listed with the other Mobile Money countries. When the customer chooses it, the amount is paid **in naira (NGN), without conversion**, and no phone number is required: the customer chooses a bank payment method.
+
+| Method | Network | Amount | Customer flow |
+| --- | --- | --- | --- |
+| Bank transfer | BANK TRANSFER NG | 100 – 10 000 000 NGN | A temporary bank account is shown (bank, number, name, expiry time). The customer transfers the total amount to it from their bank before it expires (≈ 30 min). The status is checked for 30 min. |
+| Pay with Bank | PAY WITH BANK NG | 200 – 10 000 000 NGN | The customer chooses their bank (e.g. Opay, PalmPay), authorizes the payment on their bank's page, then comes back to the site. The status is checked for 10 min. |
+
+In `networks`, use the `"Nigeria"` key with `"BANK TRANSFER"` and/or `"PAY WITH BANK"`. The callback receives `country: "Nigeria"` and `reseau: "BANK TRANSFER NG"` or `"PAY WITH BANK NG"`.
+
+Fees are computed by the API, as for the other networks. Nigeria must be enabled on your FeexPay account.
+
+The amount is never converted: a 5,000 NGN payment does not pay a 5,000 XOF order. Before delivering, check the transaction status on your server, including the `currency` field returned by the API.
 
  [Next
 

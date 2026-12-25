@@ -4,7 +4,7 @@ title: "React"
 group: sdks
 lang: en
 source: https://docs.feexpay.me/?section=react-sdk&version=v2
-updated_at: 2026-11-17T14:20:58.694Z
+updated_at: 2026-12-25T12:09:29.536Z
 ---
 
 # React
@@ -91,6 +91,7 @@ import { FeexPayButton } from 'react-sdk-feexpay';
   case=''
 
   // Devise utilisée pour la transaction (ex: XOF, USD, CAD, XAF)
+  // Le Nigeria (choisi par le client) est toujours payé en NGN
   currency='XOF'
 />
 ```
@@ -124,6 +125,21 @@ import { FeexPayButton } from 'react-sdk-feexpay';
     -   Leave empty to show all three
 -   `currency`: Currency (CAD, USD accepted for card)
 -   `mode`: Mode **SANDBOX** or **LIVE**
+
+### 🇳🇬 Nigeria (NGN)
+
+Nigeria is listed with the other Mobile Money countries. When the customer chooses it, the amount is paid **in naira (NGN), without conversion**, and no phone number is required: the customer chooses a bank payment method.
+
+| Method | Network | Amount | Customer flow |
+| --- | --- | --- | --- |
+| Bank transfer | BANK TRANSFER NG | 100 – 10 000 000 NGN | A temporary bank account is shown (bank, number, name, expiry time). The customer transfers the total amount to it from their bank before it expires (≈ 30 min). The status is checked for 30 min. |
+| Pay with Bank | PAY WITH BANK NG | 200 – 10 000 000 NGN | The customer chooses their bank (e.g. Opay, PalmPay), authorizes the payment on their bank's page, then comes back to the site. The status is checked for 10 min. |
+
+Available from `react-sdk-feexpay` 1.0.10. The callback receives `currency: "NGN"` and `reseau: "BANK_TRANSFER"` or `"PAY_WITH_BANK"`. With Pay with Bank, the customer comes back to `callback_url` (or the current page).
+
+Fees are computed by the API, as for the other networks. Nigeria must be enabled on your FeexPay account.
+
+The amount is never converted: a 5,000 NGN payment does not pay a 5,000 XOF order. Before delivering, check the transaction status on your server, including the `currency` field returned by the API.
 
 ## React SDK
 

@@ -4,7 +4,7 @@ title: "React"
 group: sdks
 lang: fr
 source: https://docs.feexpay.me/?section=react-sdk&version=v2
-updated_at: 2026-11-17T14:20:58.694Z
+updated_at: 2026-12-25T12:09:29.536Z
 ---
 
 # React
@@ -91,6 +91,7 @@ import { FeexPayButton } from 'react-sdk-feexpay';
   case=''
 
   // Devise utilisée pour la transaction (ex: XOF, USD, CAD, XAF)
+  // Le Nigeria (choisi par le client) est toujours payé en NGN
   currency='XOF'
 />
 ```
@@ -124,6 +125,21 @@ import { FeexPayButton } from 'react-sdk-feexpay';
     -   Laisser vide pour afficher les trois
 -   `currency`: Devise (CAD, USD acceptés pour carte)
 -   `mode`: Mode **SANDBOX** ou **LIVE**
+
+### 🇳🇬 Nigeria (NGN)
+
+Le Nigeria figure dans la liste des pays du Mobile Money, comme les autres pays. Quand le client le choisit, le montant est payé **en nairas (NGN), sans conversion**, et aucun numéro de téléphone n'est demandé : le client choisit le mode de paiement bancaire.
+
+| Mode | Réseau | Montant | Parcours du client |
+| --- | --- | --- | --- |
+| Virement bancaire | BANK TRANSFER NG | 100 – 10 000 000 NGN | Un compte bancaire temporaire s'affiche (banque, numéro, nom, heure d'expiration). Le client y vire le montant total depuis sa banque avant l'expiration (≈ 30 min). Le statut est vérifié pendant 30 min. |
+| Pay with Bank | PAY WITH BANK NG | 200 – 10 000 000 NGN | Le client choisit sa banque (ex. Opay, PalmPay) et valide le paiement sur la page de sa banque, puis revient sur le site. Le statut est vérifié pendant 10 min. |
+
+Disponible à partir de `react-sdk-feexpay` 1.0.10. Le callback reçoit `currency: "NGN"` et `reseau: "BANK_TRANSFER"` ou `"PAY_WITH_BANK"`. Pour Pay with Bank, le client revient sur `callback_url` (ou la page courante).
+
+Les frais sont calculés par l'API, comme pour les autres réseaux. Le Nigeria doit être activé sur votre compte FeexPay.
+
+Le montant n'est jamais converti : un paiement de 5 000 NGN ne règle pas une commande de 5 000 XOF. Avant de livrer, vérifiez côté serveur le statut de la transaction, y compris le champ `currency` renvoyé par l'API.
 
 ## React SDK
 

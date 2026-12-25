@@ -1,7 +1,7 @@
 {
   "source": "https://docs.feexpay.me/",
   "api_version": "v2",
-  "generated_at": "2026-11-25T15:33:43.610Z",
+  "generated_at": "2026-12-25T12:09:29.536Z",
   "langs": [
     "en",
     "fr"
@@ -243,9 +243,9 @@
       "title": "Payin status",
       "group": "api",
       "source": "https://docs.feexpay.me/?section=api-rest-status&version=v2",
-      "hash": "24dac76d3c758160",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 1818
+      "hash": "fc0acab284d38e5d",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 2048
     },
     {
       "id": "services-payout",
@@ -333,9 +333,9 @@
       "title": "JavaScript",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=javascript-sdk&version=v2",
-      "hash": "bd2266d618c18720",
-      "updated_at": "2026-11-17T14:20:58.694Z",
-      "chars": 3722
+      "hash": "a8010ee136b96df8",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 5068
     },
     {
       "id": "react-sdk",
@@ -343,9 +343,9 @@
       "title": "React",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=react-sdk&version=v2",
-      "hash": "b3ea461e2a7cf5e7",
-      "updated_at": "2026-11-17T14:20:58.694Z",
-      "chars": 5473
+      "hash": "269e81be9f7c35c3",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 6867
     },
     {
       "id": "php-sdk",
@@ -353,9 +353,9 @@
       "title": "PHP",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=php-sdk&version=v2",
-      "hash": "d93375262754e85c",
-      "updated_at": "2026-11-17T14:20:58.694Z",
-      "chars": 6891
+      "hash": "da5f65aa4b197dc9",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 9999
     },
     {
       "id": "flutter-android-sdk",
@@ -363,9 +363,9 @@
       "title": "FLUTTER AND ANDROID SDK",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=flutter-android-sdk&version=v2",
-      "hash": "2790a3899cb4e312",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 2297
+      "hash": "8e16341589aa4e52",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 3607
     },
     {
       "id": "wordpress-sdk",
@@ -373,9 +373,9 @@
       "title": "WordPress (WooCommerce)",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=wordpress-sdk&version=v2",
-      "hash": "1bc60af83ad3b589",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 975
+      "hash": "62bf5748327622e8",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 2285
     },
     {
       "id": "postman",
@@ -393,9 +393,9 @@
       "title": "Feex Method",
       "group": "services",
       "source": "https://docs.feexpay.me/?section=services-payout-method&version=v2",
-      "hash": "f86d866f44a40053",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 2955
+      "hash": "13a58dcc12ba46ba",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 6700
     },
     {
       "id": "webhook",
@@ -663,9 +663,9 @@
       "title": "Statut des payins",
       "group": "api",
       "source": "https://docs.feexpay.me/?section=api-rest-status&version=v2",
-      "hash": "1f91ddd23ecbafbe",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 1853
+      "hash": "d3911e7ec8e23a3a",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 2090
     },
     {
       "id": "services-payout",
@@ -753,9 +753,9 @@
       "title": "JavaScript",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=javascript-sdk&version=v2",
-      "hash": "f0fa719647423eb8",
-      "updated_at": "2026-11-17T14:20:58.694Z",
-      "chars": 3907
+      "hash": "50519c1245b0011b",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 5336
     },
     {
       "id": "react-sdk",
@@ -763,9 +763,9 @@
       "title": "React",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=react-sdk&version=v2",
-      "hash": "b1a27b77b1b89b9d",
-      "updated_at": "2026-11-17T14:20:58.694Z",
-      "chars": 5734
+      "hash": "a26a8cd2cae9dd94",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 7209
     },
     {
       "id": "php-sdk",
@@ -773,9 +773,9 @@
       "title": "PHP",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=php-sdk&version=v2",
-      "hash": "2c311e81d1876c91",
-      "updated_at": "2026-11-17T14:20:58.694Z",
-      "chars": 7182
+      "hash": "2efaf9276c504108",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 10398
     },
     {
       "id": "flutter-android-sdk",
@@ -783,9 +783,9 @@
       "title": "FLUTTER ET ANDROID SDK",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=flutter-android-sdk&version=v2",
-      "hash": "a41857127d234582",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 2433
+      "hash": "99c7533228a99b8e",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 3849
     },
     {
       "id": "wordpress-sdk",
@@ -793,9 +793,9 @@
       "title": "WordPress (WooCommerce)",
       "group": "sdks",
       "source": "https://docs.feexpay.me/?section=wordpress-sdk&version=v2",
-      "hash": "3acd63e0603f8a82",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 1073
+      "hash": "ce4c361626d24fae",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 2506
     },
     {
       "id": "postman",
@@ -813,9 +813,9 @@
       "title": "Feex Methode",
       "group": "services",
       "source": "https://docs.feexpay.me/?section=services-payout-method&version=v2",
-      "hash": "1aad46bb65888587",
-      "updated_at": "2026-10-10T13:38:59.990Z",
-      "chars": 3268
+      "hash": "3d50de5f315c0ebd",
+      "updated_at": "2026-12-25T12:09:29.536Z",
+      "chars": 7188
     },
     {
       "id": "webhook",

@@ -4,7 +4,7 @@ title: "PHP"
 group: sdks
 lang: en
 source: https://docs.feexpay.me/?section=php-sdk&version=v2
-updated_at: 2026-11-17T14:20:58.694Z
+updated_at: 2026-12-25T12:09:29.536Z
 ---
 
 # PHP
@@ -125,7 +125,86 @@ exit();
 
 By default, `return_url` and `cancel_url` are the constructor's `callback_url` and `error_callback_url`. On `return_url`, always confirm the payment server-side with `isPaymentSuccessful($reference, $amount)` before delivering. Without payment within 1 hour, the request expires.
 
-### 6\. Card payment (VISA / MASTERCARD)
+### 6\. Payment in Nigeria (NGN)
+
+Two methods, amounts in **NGN**: **bank transfer** (100 to 10,000,000 NGN) returns a temporary account to show to the customer; **Pay with Bank** (200 to 10,000,000 NGN) returns the customer's bank page, to redirect them to.
+
+```php
+// 1. Bank transfer
+// paiementBankTransferNg(amount, firstName = "", lastName = "", email = "",
+//                        description = "", callback_info = "")
+$transfer = $skeleton->paiementBankTransferNg(
+  5000,
+  "Jon",
+  "Doe",
+  "jondoe@gmail.com",
+  "Commande 123"
+);
+
+if ($transfer === null) {
+  echo $skeleton->getLastError()["message"];
+  exit();
+}
+
+// Keep the reference to check the payment
+$reference = $transfer["reference"];
+
+// Show to the customer: they transfer this amount to this account
+$account = $transfer["bank_account"];
+echo $transfer["amount_expected"] . " NGN";
+echo $account["bank_name"];       // ex. Wema Bank
+echo $account["account_number"];
+echo $account["account_name"];
+echo $account["expires_at"];      // ISO 8601 (UTC)
+
+// 2. Pay with Bank
+// Banks for Pay with Bank: [['code' => ..., 'name' => ...], ...]
+$banks = $skeleton->getPayWithBankNgBanks();
+
+// paiementPayWithBankNg(amount, bankCode, firstName = "", lastName = "", email = "",
+//                       description = "", callback_info = "", redirect_url = "")
+$payWithBank = $skeleton->paiementPayWithBankNg(
+  5000,
+  $banks[0]["code"], // Bank chosen by the customer
+  "Jon",
+  "Doe",
+  "jondoe@gmail.com",
+  "Commande 123"
+);
+
+if ($payWithBank === null) {
+  echo $skeleton->getLastError()["message"];
+  exit();
+}
+
+header("Location: " . $payWithBank["payment_url"]);
+exit();
+```
+
+The payment stays `PENDING` until it is received. Check it on your server (webhook or `isPaymentSuccessful`) before delivering.
+
+| Method | Network | Amount | Customer flow |
+| --- | --- | --- | --- |
+| Bank transfer | BANK TRANSFER NG | 100 – 10 000 000 NGN | A temporary bank account is shown (bank, number, name, expiry time). The customer transfers the total amount to it from their bank before it expires (≈ 30 min). The status is checked for 30 min. |
+| Pay with Bank | PAY WITH BANK NG | 200 – 10 000 000 NGN | The customer chooses their bank (e.g. Opay, PalmPay), authorizes the payment on their bank's page, then comes back to the site. The status is checked for 10 min. |
+
+Fees are computed by the API, as for the other networks. Nigeria must be enabled on your FeexPay account.
+
+The amount is never converted: a 5,000 NGN payment does not pay a 5,000 XOF order. Before delivering, check the transaction status on your server, including the `currency` field returned by the API.
+
+### 7\. Check a payment before delivering
+
+`isPaymentSuccessful($reference, $amount, $currency)` checks that the payment is successful, covers the amount, is in the order currency and belongs to your shop. Without a currency, only XOF or XAF payments are accepted.
+
+```php
+if ($skeleton->isPaymentSuccessful($reference, 5000, "NGN")) {
+  // Successful, amount covered, in NGN, on your shop: deliver the order
+} else {
+  echo $skeleton->getLastError()["message"];
+}
+```
+
+### 8\. Card payment (VISA / MASTERCARD)
 
 ```php
 // paiementCard(amount, currency, firstName, lastName, email, phoneNumber, city, zip, country)
@@ -155,7 +234,7 @@ exit();
 
 Warning: keep the exact parameter order. For `paiementCard`, all arguments are required and `country` is a 2-letter ISO code (`BJ`, `CI`, `SN`…). The method returns `["url", "payment_url", "reference"]`, or `null` on failure (reason via `getLastError()`).
 
-### 7\. Payment button in the UI (e.g. Laravel)
+### 9\. Payment button in the UI (e.g. Laravel)
 
 Add a button and initialize the SDK to display the payment modal.
 
